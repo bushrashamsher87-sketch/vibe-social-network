@@ -1,0 +1,342 @@
+/* ============================================
+   STORIES STYLES
+   ============================================ */
+
+/* ===== STORIES SECTION ===== */
+.stories-section {
+    margin-bottom: var(--space-md);
+    overflow: hidden;
+}
+
+.stories-container {
+    display: flex;
+    gap: var(--space-md);
+    overflow-x: auto;
+    padding: var(--space-sm) var(--space-xs);
+    scrollbar-width: none;
+}
+
+.stories-container::-webkit-scrollbar {
+    display: none;
+}
+
+.story-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.story-ring {
+    padding: 3px;
+    border-radius: var(--radius-full);
+    background: var(--gradient-story);
+    transition: transform var(--transition-fast);
+}
+
+.story-ring:hover {
+    transform: scale(1.05);
+}
+
+.story-ring .avatar-story {
+    border: 3px solid var(--bg-primary);
+}
+
+.add-ring {
+    background: var(--border-light);
+}
+
+.add-ring .avatar-story {
+    background: var(--bg-input);
+    color: var(--primary);
+}
+
+.add-icon {
+    font-size: 1.8rem;
+    font-weight: 300;
+}
+
+.story-username {
+    font-size: var(--font-size-xs);
+    color: var(--text-secondary);
+    max-width: 70px;
+    text-align: center;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.story-item.viewed .story-ring {
+    background: var(--border-light);
+    opacity: 0.6;
+}
+
+/* ===== STORY VIEWER ===== */
+.story-viewer-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.95);
+    z-index: calc(var(--z-modal) + 1);
+    display: none;
+    align-items: center;
+    justify-content: center;
+}
+
+.story-viewer-overlay.active {
+    display: flex;
+}
+
+.story-viewer-content {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    height: 90vh;
+    max-height: 750px;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: #000;
+}
+
+.story-progress-bars {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    gap: 4px;
+    padding: 8px 12px;
+    z-index: 10;
+}
+
+.story-progress-bar {
+    flex: 1;
+    height: 3px;
+    background: rgba(255,255,255,0.3);
+    border-radius: var(--radius-pill);
+    overflow: hidden;
+}
+
+.story-progress-bar .progress-fill {
+    height: 100%;
+    background: white;
+    border-radius: var(--radius-pill);
+    width: 0%;
+    transition: width 0.1s linear;
+}
+
+.story-progress-bar.completed .progress-fill {
+    width: 100%;
+}
+
+.story-progress-bar.active .progress-fill {
+    animation: storyProgress 5s linear forwards;
+}
+
+@keyframes storyProgress {
+    from { width: 0%; }
+    to { width: 100%; }
+}
+
+.story-viewer-header {
+    position: absolute;
+    top: 16px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 16px;
+    z-index: 10;
+}
+
+.story-viewer-user {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    color: white;
+}
+
+.story-viewer-user span {
+    font-weight: 600;
+    font-size: var(--font-size-sm);
+}
+
+.story-time {
+    font-weight: 400 !important;
+    opacity: 0.7;
+}
+
+.story-close-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-full);
+    background: rgba(255,255,255,0.2);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: background var(--transition-fast);
+}
+
+.story-close-btn:hover {
+    background: rgba(255,255,255,0.3);
+}
+
+.story-viewer-body {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.story-viewer-body img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.story-viewer-caption {
+    position: absolute;
+    bottom: 80px;
+    left: 16px;
+    right: 16px;
+    color: white;
+    font-size: var(--font-size-md);
+    text-shadow: 0 1px 4px rgba(0,0,0,0.5);
+    text-align: center;
+}
+
+.story-viewer-nav {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+}
+
+.story-nav-btn {
+    flex: 1;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: transparent;
+    font-size: 3rem;
+}
+
+.story-nav-btn:hover {
+    color: rgba(255,255,255,0.5);
+}
+
+.story-viewer-footer {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: 16px;
+    background: linear-gradient(transparent, rgba(0,0,0,0.6));
+}
+
+.story-reply-input {
+    flex: 1;
+    padding: 10px 16px;
+    border-radius: var(--radius-pill);
+    border: 2px solid rgba(255,255,255,0.3);
+    background: transparent;
+    color: white;
+    font-size: var(--font-size-sm);
+}
+
+.story-reply-input::placeholder {
+    color: rgba(255,255,255,0.5);
+}
+
+.story-reply-input:focus {
+    border-color: rgba(255,255,255,0.6);
+}
+
+.story-react-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    cursor: pointer;
+    transition: transform var(--transition-fast);
+}
+
+.story-react-btn:hover {
+    transform: scale(1.2);
+}
+
+/* ===== STORY CREATOR ===== */
+.story-creator {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+}
+
+.story-upload-area {
+    width: 100%;
+    aspect-ratio: 9/16;
+    max-height: 400px;
+    border: 2px dashed var(--border-medium);
+    border-radius: var(--radius-lg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    overflow: hidden;
+    position: relative;
+}
+
+.story-upload-area:hover {
+    border-color: var(--primary);
+    background: rgba(124,58,237,0.02);
+}
+
+.story-upload-placeholder {
+    text-align: center;
+    color: var(--text-tertiary);
+}
+
+.upload-big-icon {
+    font-size: 3rem;
+    display: block;
+    margin-bottom: var(--space-sm);
+}
+
+.story-preview-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    inset: 0;
+}
+
+.story-caption-input {
+    width: 100%;
+    padding: var(--space-md);
+    border: none;
+    background: var(--bg-input);
+    border-radius: var(--radius-md);
+    color: var(--text-primary);
+    resize: none;
+    font-size: var(--font-size-sm);
+}
+
+.story-caption-input::placeholder {
+    color: var(--text-tertiary);
+}

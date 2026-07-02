@@ -1,0 +1,89 @@
+/* ============================================
+   DARK MODE STYLES
+   ============================================ */
+
+[data-theme="dark"] {
+    --primary: #a78bfa;
+    --primary-light: #c4b5fd;
+    --primary-dark: #7c3aed;
+    --secondary: #f472b6;
+    --secondary-light: #f9a8d4;
+
+    --gradient-primary: linear-gradient(135deg, #a78bfa, #f472b6);
+    --gradient-secondary: linear-gradient(135deg, #7c3aed, #ec4899);
+    --gradient-card: linear-gradient(135deg, rgba(167,139,250,0.05), rgba(244,114,182,0.05));
+
+    --bg-primary: #1a1a2e;
+    --bg-secondary: #0f0f1a;
+    --bg-tertiary: #16162a;
+    --bg-card: #1e1e35;
+    --bg-input: #252545;
+    --bg-hover: #2a2a4a;
+
+    --text-primary: #e4e4f0;
+    --text-secondary: #9ca3b8;
+    --text-tertiary: #6b7290;
+    --text-link: #a78bfa;
+
+    --border-light: #2d2d4f;
+    --border-medium: #3d3d5f;
+    --border-focus: #a78bfa;
+
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.3);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.4);
+    --shadow-lg: 0 8px 30px rgba(0,0,0,0.5);
+    --shadow-xl: 0 20px 60px rgba(0,0,0,0.6);
+    --shadow-glow: 0 0 20px rgba(167,139,250,0.3);
+    --shadow-card: 0 2px 16px rgba(0,0,0,0.2);
+}
+
+[data-theme="dark"] .top-navbar {
+    background: rgba(26,26,46,0.95);
+    backdrop-filter: blur(10px);
+}
+
+[data-theme="dark"] .bottom-nav {
+    background: rgba(26,26,46,0.98);
+    backdrop-filter: blur(10px);
+}
+
+[data-theme="dark"] .search-input {
+    background: var(--bg-input);
+    color: var(--text-primary);
+}
+
+[data-theme="dark"] .notification-badge {
+    border-color: var(--bg-primary);
+}
+
+[data-theme="dark"] .story-ring .avatar-story {
+    border-color: var(--bg-primary);
+}
+
+[data-theme="dark"] .toast {
+    background: var(--bg-card);
+    border-color: var(--border-light);
+}
+
+[data-theme="dark"] .mood-option {
+    background: var(--bg-input);
+    border-color: var(--border-light);
+}
+
+[data-theme="dark"] .mood-btn {
+    background: var(--bg-input);
+    border-color: var(--border-light);
+}
+
+[data-theme="dark"] .upload-area {
+    border-color: var(--border-medium);
+}
+
+[data-theme="dark"] .story-upload-area {
+    border-color: var(--border-medium);
+}
+
+/* Dark mode transition for all elements */
+[data-theme="dark"] * {
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}

@@ -1,0 +1,146 @@
+{
+    "name": "Vibe - Social Network",
+    "short_name": "Vibe",
+    "description": "Connect with friends, share moments, and discover amazing content on Vibe Social Network",
+    "start_url": "/index.html",
+    "scope": "/",
+    "id": "/index.html",
+    "display": "standalone",
+    "display_override": ["window-controls-overlay", "standalone", "minimal-ui", "browser"],
+    "orientation": "portrait-primary",
+    "background_color": "#667eea",
+    "theme_color": "#764ba2",
+    "lang": "en",
+    "dir": "ltr",
+    "categories": ["social", "communication", "lifestyle", "entertainment"],
+
+    "icons": [
+        {
+            "src": "assets/icons/icon.svg",
+            "sizes": "any",
+            "type": "image/svg+xml",
+            "purpose": "any maskable"
+        },
+        {
+            "src": "assets/icons/icon.svg",
+            "sizes": "72x72 96x96 128x128 144x144 152x152 192x192 384x384 512x512",
+            "type": "image/svg+xml",
+            "purpose": "any"
+        }
+    ],
+
+    "screenshots": [
+        {
+            "src": "assets/screenshots/feed-desktop.png",
+            "sizes": "1280x720",
+            "type": "image/png",
+            "form_factor": "wide",
+            "label": "Feed Page - Desktop View"
+        },
+        {
+            "src": "assets/screenshots/feed-mobile.png",
+            "sizes": "750x1334",
+            "type": "image/png",
+            "form_factor": "narrow",
+            "label": "Feed Page - Mobile View"
+        }
+    ],
+
+    "shortcuts": [
+        {
+            "name": "Home Feed",
+            "short_name": "Feed",
+            "description": "View your home feed",
+            "url": "/index.html",
+            "icons": [
+                {
+                    "src": "assets/icons/shortcut-feed.svg",
+                    "sizes": "96x96",
+                    "type": "image/svg+xml"
+                }
+            ]
+        },
+        {
+            "name": "Messages",
+            "short_name": "Messages",
+            "description": "Open your messages",
+            "url": "/messages.html",
+            "icons": [
+                {
+                    "src": "assets/icons/shortcut-messages.svg",
+                    "sizes": "96x96",
+                    "type": "image/svg+xml"
+                }
+            ]
+        },
+        {
+            "name": "Notifications",
+            "short_name": "Alerts",
+            "description": "View your notifications",
+            "url": "/notifications.html",
+            "icons": [
+                {
+                    "src": "assets/icons/shortcut-notif.svg",
+                    "sizes": "96x96",
+                    "type": "image/svg+xml"
+                }
+            ]
+        },
+        {
+            "name": "Create New Post",
+            "short_name": "New Post",
+            "description": "Share a new post",
+            "url": "/index.html?action=new-post",
+            "icons": [
+                {
+                    "src": "assets/icons/shortcut-create.svg",
+                    "sizes": "96x96",
+                    "type": "image/svg+xml"
+                }
+            ]
+        },
+        {
+            "name": "Discover",
+            "short_name": "Discover",
+            "description": "Discover trending content",
+            "url": "/discover.html",
+            "icons": [
+                {
+                    "src": "assets/icons/shortcut-feed.svg",
+                    "sizes": "96x96",
+                    "type": "image/svg+xml"
+                }
+            ]
+        }
+    ],
+
+    "related_applications": [],
+    "prefer_related_applications": false,
+
+    "edge_side_panel": {
+        "preferred_width": 400
+    },
+
+    "launch_handler": {
+        "client_mode": "navigate-existing"
+    },
+
+    "handle_links": "preferred",
+
+    "protocol_handlers": [
+        {
+            "protocol": "web+vibe",
+            "url": "/index.html?share=%s"
+        }
+    ],
+
+    "share_target": {
+        "action": "/index.html?action=share",
+        "method": "GET",
+        "params": {
+            "title": "title",
+            "text": "text",
+            "url": "url"
+        }
+    }
+}

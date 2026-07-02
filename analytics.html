@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics - Vibe</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/dark-mode.css">
+    <link rel="stylesheet" href="css/modal.css">
+    <link rel="stylesheet" href="css/analytics.css">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #f0f2f5; color: #1c1e21; overflow-x: hidden; }
+        [data-theme="dark"] body { background: #18191a; color: #e4e6eb; }
+
+        .top-header { position: fixed; top: 0; left: 0; right: 0; height: 64px; background: #fff; border-bottom: 1px solid #e4e6eb; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; z-index: 1000; }
+        [data-theme="dark"] .top-header { background: #242526; border-color: #3e4042; }
+        .header-left { display: flex; align-items: center; gap: 8px; }
+        .logo-icon { width: 40px; height: 40px; background: linear-gradient(135deg, #667eea, #764ba2); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: white; font-weight: 800; font-size: 20px; cursor: pointer; }
+        .logo-text { font-size: 24px; font-weight: 800; background: linear-gradient(135deg, #667eea, #764ba2); -webkit-background-clip: text; -webkit-text-fill-color: transparent; cursor: pointer; }
+        .header-right { display: flex; align-items: center; gap: 8px; }
+        .header-btn { width: 40px; height: 40px; border-radius: 50%; border: none; background: #f0f2f5; cursor: pointer; font-size: 18px; display: flex; align-items: center; justify-content: center; }
+        [data-theme="dark"] .header-btn { background: #3a3b3c; }
+        .user-btn { display: flex; align-items: center; gap: 8px; padding: 5px 12px 5px 5px; border-radius: 25px; border: 2px solid #e4e6eb; background: white; cursor: pointer; }
+        [data-theme="dark"] .user-btn { background: #3a3b3c; color: #e4e6eb; border-color: #3e4042; }
+        .user-avatar { width: 32px; height: 32px; background: linear-gradient(135deg, #667eea, #764ba2); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; }
+
+        .app-layout { display: flex; margin-top: 64px; min-height: calc(100vh - 64px); }
+        .left-sidebar { width: 280px; position: fixed; top: 64px; left: 0; bottom: 0; background: white; border-right: 1px solid #e4e6eb; overflow-y: auto; padding: 20px; z-index: 100; }
+        [data-theme="dark"] .left-sidebar { background: #242526; border-color: #3e4042; }
+        .nav-links { list-style: none; }
+        .nav-link { display: flex; align-items: center; gap: 14px; padding: 12px 16px; border-radius: 12px; cursor: pointer; text-decoration: none; color: inherit; font-weight: 500; margin-bottom: 4px; }
+        .nav-link:hover { background: #f0f2f5; }
+        .nav-link.active { background: linear-gradient(135deg, rgba(102,126,234,0.1), rgba(118,75,162,0.1)); color: #667eea; font-weight: 600; }
+        [data-theme="dark"] .nav-link:hover { background: #3a3b3c; }
+        .nav-icon { font-size: 22px; width: 30px; text-align: center; }
+
+        .center-content { margin-left: 280px; padding: 30px; max-width: 1200px; width: 100%; }
+
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 25px; }
+        .stat-card { background: white; padding: 20px; border-radius: 16px; text-align: center; transition: all 0.2s; cursor: pointer; }
+        .stat-card:hover { transform: translateY(-4px); box-shadow: 0 8px 20px rgba(0,0,0,0.1); }
+        [data-theme="dark"] .stat-card { background: #242526; }
+        .stat-icon { font-size: 36px; margin-bottom: 12px; }
+        .stat-value { font-size: 32px; font-weight: 800; background: linear-gradient(135deg, #667eea, #764ba2); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .stat-label { color: #65676b; font-size: 14px; margin-top: 4px; }
+
+        .chart-section { background: white; padding: 25px; border-radius: 16px; margin-bottom: 20px; }
+        [data-theme="dark"] .chart-section { background: #242526; }
+        .chart-section h2 { margin-bottom: 20px; font-size: 18px; }
+
+        .bar-chart { display: flex; align-items: flex-end; justify-content: space-around; height: 200px; padding: 20px 0; }
+        .bar-wrap { display: flex; flex-direction: column; align-items: center; gap: 8px; flex: 1; }
+        .bar { width: 30px; background: linear-gradient(180deg, #667eea, #764ba2); border-radius: 6px 6px 0 0; min-height: 4px; position: relative; transition: all 0.3s; }
+        .bar:hover { opacity: 0.8; }
+        .bar-value { position: absolute; top: -22px; left: 50%; transform: translateX(-50%); font-size: 12px; font-weight: 700; }
+        .bar-label { font-size: 12px; color: #65676b; }
+
+        .mobile-nav { display: none; position: fixed; bottom: 0; left: 0; right: 0; height: 65px; background: white; border-top: 1px solid #e4e6eb; z-index: 1000; justify-content: space-around; align-items: center; }
+        [data-theme="dark"] .mobile-nav { background: #242526; border-color: #3e4042; }
+        .mobile-nav-item { display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #65676b; font-size: 10px; padding: 8px; cursor: pointer; border: none; background: none; }
+        .mobile-nav-item.active { color: #667eea; }
+        .mobile-nav-item .nav-i { font-size: 24px; }
+        .mobile-nav-item.fab-btn { background: linear-gradient(135deg, #667eea, #764ba2); color: white; width: 50px; height: 50px; border-radius: 50%; margin-top: -20px; justify-content: center; }
+
+        @media (max-width: 768px) {
+            .left-sidebar { display: none; }
+            .center-content { margin-left: 0; padding: 15px; padding-bottom: 80px; }
+            .mobile-nav { display: flex; }
+            .user-btn span { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="top-header">
+        <div class="header-left">
+            <div class="logo-icon" onclick="window.location.href='index.html'">V</div>
+            <span class="logo-text" onclick="window.location.href='index.html'">Vibe</span>
+        </div>
+        <div class="header-right">
+            <button class="user-btn" onclick="window.location.href='profile.html'">
+                <div class="user-avatar" id="hdr-avatar">A</div>
+                <span id="hdr-name">alexa</span>
+            </button>
+            <button class="header-btn" onclick="window.location.href='notifications.html'">🔔</button>
+            <button class="header-btn" id="theme-toggle">🌙</button>
+        </div>
+    </header>
+
+    <div class="app-layout">
+        <aside class="left-sidebar">
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-link"><span class="nav-icon">🏠</span><span>Feed</span></a></li>
+                <li><a href="discover.html" class="nav-link"><span class="nav-icon">🔍</span><span>Discover</span></a></li>
+                <li><a href="profile.html" class="nav-link"><span class="nav-icon">👤</span><span>Profile</span></a></li>
+                <li><a href="messages.html" class="nav-link"><span class="nav-icon">💬</span><span>Messages</span></a></li>
+                <li><a href="notifications.html" class="nav-link"><span class="nav-icon">🔔</span><span>Notifications</span></a></li>
+                <li><a href="analytics.html" class="nav-link active"><span class="nav-icon">📊</span><span>Analytics</span></a></li>
+                <li><a href="stories.html" class="nav-link"><span class="nav-icon">📸</span><span>Stories</span></a></li>
+                <li><a href="settings.html" class="nav-link"><span class="nav-icon">⚙️</span><span>Settings</span></a></li>
+                <li><a href="#" class="nav-link" onclick="Auth.logout()"><span class="nav-icon">🚪</span><span>Logout</span></a></li>
+            </ul>
+        </aside>
+
+        <main class="center-content" id="analytics-page">
+            <!-- Rendered by JS -->
+        </main>
+    </div>
+
+    <nav class="mobile-nav">
+        <a href="index.html" class="mobile-nav-item"><span class="nav-i">🏠</span><span>Feed</span></a>
+        <a href="discover.html" class="mobile-nav-item"><span class="nav-i">🔍</span><span>Discover</span></a>
+        <button class="mobile-nav-item fab-btn" onclick="Modals.openCreatePost()"><span class="nav-i">+</span></button>
+        <a href="analytics.html" class="mobile-nav-item active"><span class="nav-i">📊</span><span>Stats</span></a>
+        <a href="profile.html" class="mobile-nav-item"><span class="nav-i">👤</span><span>Profile</span></a>
+    </nav>
+
+    <script src="js/utils.js"></script>
+<script src="js/data.js"></script>
+<script src="js/api.js"></script>     
+    <script src="js/auth.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/modals.js"></script>
+    <script src="js/image-handler.js"></script>
+    <script src="js/voice-note.js"></script>
+    <script src="js/mood.js"></script>
+    <script src="js/hashtags.js"></script>
+    <script src="js/likes.js"></script>
+    <script src="js/comments.js"></script>
+    <script src="js/follow.js"></script>
+    <script src="js/posts.js"></script>
+    <script src="js/stories.js"></script>
+    <script src="js/notifications.js"></script>
+    <script src="js/messages.js"></script>
+    <script src="js/chat.js"></script>
+    <script src="js/search.js"></script>
+    <script src="js/profile.js"></script>
+    <script src="js/achievements.js"></script>
+    <script src="js/analytics.js"></script>
+    <script src="js/feed.js"></script>
+    <script src="js/router.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/pwa.js"></script> 
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const u = DataStore.currentUser;
+            if (!u) return;
+            document.getElementById('hdr-avatar').textContent = u.name.charAt(0).toUpperCase();
+            document.getElementById('hdr-name').textContent = u.name;
+            renderAnalytics();
+        });
+
+        function renderAnalytics() {
+            const user = DataStore.currentUser;
+            const stats = Analytics.getStats(user.id);
+
+            document.getElementById('analytics-page').innerHTML = `
+                <div style="background:linear-gradient(135deg,#667eea,#764ba2);color:white;padding:30px;border-radius:16px;margin-bottom:25px;">
+                    <h1 style="font-size:28px;margin-bottom:8px;">📊 Your Analytics</h1>
+                    <p>Track your growth and engagement</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">📝</div>
+                        <div class="stat-value">${stats.totalPosts}</div>
+                        <div class="stat-label">Posts</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">💜</div>
+                        <div class="stat-value">${Utils.formatCount(stats.totalLikes)}</div>
+                        <div class="stat-label">Likes</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">💬</div>
+                        <div class="stat-value">${Utils.formatCount(stats.totalComments)}</div>
+                        <div class="stat-label">Comments</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">👥</div>
+                        <div class="stat-value">${Utils.formatCount(stats.followers)}</div>
+                        <div class="stat-label">Followers</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📈</div>
+                        <div class="stat-value">${stats.engagementRate}%</div>
+                        <div class="stat-label">Engagement</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">⭐</div>
+                        <div class="stat-value">Lvl ${user.level}</div>
+                        <div class="stat-label">${user.points} pts</div>
+                    </div>
+                </div>
+
+                <div class="chart-section">
+                    <h2>📅 Posts This Week</h2>
+                    <div class="bar-chart">
+                        ${stats.weeklyActivity.map(d => {
+                            const max = Math.max(...stats.weeklyActivity.map(x=>x.count), 1);
+                            const h = (d.count / max) * 160;
+                            return `
+                                <div class="bar-wrap">
+                                    <div class="bar" style="height:${h}px;">
+                                        ${d.count > 0 ? `<span class="bar-value">${d.count}</span>` : ''}
+                                    </div>
+                                    <div class="bar-label">${d.day}</div>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+
+                <div class="chart-section">
+                    <h2>🏆 Achievements (${user.achievements.length}/${DataStore.achievementsList.length})</h2>
+                    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;">
+                        ${DataStore.achievementsList.map(a => {
+                            const unlocked = user.achievements.includes(a.id);
+                            return `
+                                <div style="padding:15px;background:${unlocked?'linear-gradient(135deg,rgba(102,126,234,0.1),rgba(118,75,162,0.05))':'#f0f2f5'};border-radius:12px;text-align:center;opacity:${unlocked?'1':'0.5'};">
+                                    <div style="font-size:36px;margin-bottom:8px;">${a.icon}</div>
+                                    <div style="font-weight:700;font-size:13px;">${a.name}</div>
+                                    <div style="font-size:11px;color:#999;margin-top:4px;">+${a.points} pts</div>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+            `;
+        }
+    </script>
+
+</body>
+</html>

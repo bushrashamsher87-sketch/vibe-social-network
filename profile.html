@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - Vibe</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/dark-mode.css">
+    <link rel="stylesheet" href="css/modal.css">
+    <link rel="stylesheet" href="css/profile.css">
+    <link rel="stylesheet" href="css/feed.css">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #f0f2f5; color: #1c1e21; overflow-x: hidden; }
+        [data-theme="dark"] body { background: #18191a; color: #e4e6eb; }
+
+        .top-header { position: fixed; top: 0; left: 0; right: 0; height: 64px; background: #fff; border-bottom: 1px solid #e4e6eb; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; z-index: 1000; }
+        [data-theme="dark"] .top-header { background: #242526; border-color: #3e4042; }
+        .header-left { display: flex; align-items: center; gap: 8px; }
+        .logo-icon { width: 40px; height: 40px; background: linear-gradient(135deg, #667eea, #764ba2); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: white; font-weight: 800; font-size: 20px; cursor: pointer; }
+        .logo-text { font-size: 24px; font-weight: 800; background: linear-gradient(135deg, #667eea, #764ba2); -webkit-background-clip: text; -webkit-text-fill-color: transparent; cursor: pointer; }
+        .header-center { flex: 1; max-width: 500px; margin: 0 20px; }
+        .search-bar { width: 100%; padding: 10px 16px; border: 2px solid #e4e6eb; border-radius: 25px; font-size: 14px; background: #f0f2f5; outline: none; font-family: 'Inter', sans-serif; }
+        [data-theme="dark"] .search-bar { background: #3a3b3c; color: #e4e6eb; border-color: #3e4042; }
+        .header-right { display: flex; align-items: center; gap: 8px; }
+        .header-btn { width: 40px; height: 40px; border-radius: 50%; border: none; background: #f0f2f5; cursor: pointer; font-size: 18px; display: flex; align-items: center; justify-content: center; position: relative; }
+        [data-theme="dark"] .header-btn { background: #3a3b3c; }
+        .badge { position: absolute; top: -2px; right: -2px; background: #e74c3c; color: white; font-size: 10px; width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+        .user-btn { display: flex; align-items: center; gap: 8px; padding: 5px 12px 5px 5px; border-radius: 25px; border: 2px solid #e4e6eb; background: white; cursor: pointer; }
+        [data-theme="dark"] .user-btn { background: #3a3b3c; color: #e4e6eb; border-color: #3e4042; }
+        .user-avatar { width: 32px; height: 32px; background: linear-gradient(135deg, #667eea, #764ba2); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; }
+
+        .app-layout { display: flex; margin-top: 64px; }
+        .left-sidebar { width: 280px; position: fixed; top: 64px; left: 0; bottom: 0; background: white; border-right: 1px solid #e4e6eb; overflow-y: auto; padding: 20px; z-index: 100; }
+        [data-theme="dark"] .left-sidebar { background: #242526; border-color: #3e4042; }
+        .nav-links { list-style: none; }
+        .nav-link { display: flex; align-items: center; gap: 14px; padding: 12px 16px; border-radius: 12px; cursor: pointer; text-decoration: none; color: inherit; font-weight: 500; margin-bottom: 4px; }
+        .nav-link:hover { background: #f0f2f5; }
+        .nav-link.active { background: linear-gradient(135deg, rgba(102,126,234,0.1), rgba(118,75,162,0.1)); color: #667eea; font-weight: 600; }
+        [data-theme="dark"] .nav-link:hover { background: #3a3b3c; }
+        .nav-icon { font-size: 22px; width: 30px; text-align: center; }
+
+        .center-content { margin-left: 280px; padding: 0; max-width: 900px; width: 100%; }
+
+        /* PROFILE STYLES */
+        .profile-cover { height: 250px; background: linear-gradient(135deg, #667eea, #764ba2); position: relative; }
+        .profile-header { background: white; padding: 20px; position: relative; }
+        [data-theme="dark"] .profile-header { background: #242526; }
+        .profile-avatar { width: 140px; height: 140px; border-radius: 50%; border: 5px solid white; background: linear-gradient(135deg, #e74c3c, #e67e22); display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 60px; position: absolute; top: -80px; left: 30px; }
+        [data-theme="dark"] .profile-avatar { border-color: #242526; }
+        .profile-actions { display: flex; justify-content: flex-end; gap: 10px; margin-bottom: 70px; }
+        .btn-edit { padding: 10px 20px; background: linear-gradient(135deg, #667eea, #764ba2); color: white; border: none; border-radius: 25px; font-weight: 600; cursor: pointer; }
+        .btn-settings { padding: 10px 20px; background: #f0f2f5; color: #1c1e21; border: none; border-radius: 25px; font-weight: 600; cursor: pointer; }
+        [data-theme="dark"] .btn-settings { background: #3a3b3c; color: #e4e6eb; }
+        .profile-info { padding: 0 20px; }
+        .profile-name { font-size: 28px; font-weight: 700; margin-bottom: 4px; }
+        .profile-username { color: #65676b; margin-bottom: 12px; }
+        .profile-bio { margin-bottom: 16px; line-height: 1.5; }
+        .profile-meta { display: flex; gap: 20px; color: #65676b; font-size: 14px; flex-wrap: wrap; margin-bottom: 20px; }
+        .profile-stats { display: flex; gap: 30px; padding: 20px 0; border-top: 1px solid #e4e6eb; border-bottom: 1px solid #e4e6eb; }
+        [data-theme="dark"] .profile-stats { border-color: #3e4042; }
+        .stat-box { cursor: pointer; }
+        .stat-num { font-size: 24px; font-weight: 700; }
+        .stat-label { font-size: 13px; color: #65676b; }
+
+        .profile-tabs { display: flex; background: white; border-bottom: 1px solid #e4e6eb; }
+        [data-theme="dark"] .profile-tabs { background: #242526; border-color: #3e4042; }
+        .profile-tab { flex: 1; padding: 16px; text-align: center; cursor: pointer; font-weight: 600; color: #65676b; border-bottom: 3px solid transparent; transition: all 0.2s; }
+        .profile-tab:hover { background: #f0f2f5; }
+        .profile-tab.active { color: #667eea; border-bottom-color: #667eea; }
+        [data-theme="dark"] .profile-tab:hover { background: #3a3b3c; }
+
+        .profile-content { padding: 20px; }
+
+        .mobile-nav { display: none; position: fixed; bottom: 0; left: 0; right: 0; height: 65px; background: white; border-top: 1px solid #e4e6eb; z-index: 1000; justify-content: space-around; align-items: center; }
+        [data-theme="dark"] .mobile-nav { background: #242526; border-color: #3e4042; }
+        .mobile-nav-item { display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #65676b; font-size: 10px; padding: 8px; cursor: pointer; border: none; background: none; }
+        .mobile-nav-item.active { color: #667eea; }
+        .mobile-nav-item .nav-i { font-size: 24px; }
+        .mobile-nav-item.fab-btn { background: linear-gradient(135deg, #667eea, #764ba2); color: white; width: 50px; height: 50px; border-radius: 50%; margin-top: -20px; justify-content: center; }
+
+        @media (max-width: 768px) {
+            .left-sidebar { display: none; }
+            .center-content { margin-left: 0; padding-bottom: 80px; }
+            .mobile-nav { display: flex; }
+            .header-center { display: none; }
+            .user-btn span { display: none; }
+            .profile-cover { height: 180px; }
+            .profile-avatar { width: 100px; height: 100px; font-size: 40px; top: -60px; left: 20px; }
+            .profile-actions { margin-bottom: 50px; }
+            .profile-name { font-size: 22px; }
+            .profile-stats { gap: 20px; }
+            .stat-num { font-size: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="top-header">
+        <div class="header-left">
+            <div class="logo-icon" onclick="window.location.href='index.html'">V</div>
+            <span class="logo-text" onclick="window.location.href='index.html'">Vibe</span>
+        </div>
+        <div class="header-center">
+            <input type="text" class="search-bar" placeholder="🔍 Search..." onkeypress="if(event.key==='Enter') window.location.href='discover.html?q='+this.value">
+        </div>
+        <div class="header-right">
+            <button class="user-btn" onclick="window.location.href='profile.html'">
+                <div class="user-avatar" id="hdr-avatar">A</div>
+                <span id="hdr-name">alexa</span>
+            </button>
+            <button class="header-btn" onclick="window.location.href='notifications.html'">🔔<span class="badge">3</span></button>
+            <button class="header-btn" id="theme-toggle">🌙</button>
+        </div>
+    </header>
+
+    <div class="app-layout">
+        <aside class="left-sidebar">
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-link"><span class="nav-icon">🏠</span><span>Feed</span></a></li>
+                <li><a href="discover.html" class="nav-link"><span class="nav-icon">🔍</span><span>Discover</span></a></li>
+                <li><a href="profile.html" class="nav-link active"><span class="nav-icon">👤</span><span>Profile</span></a></li>
+                <li><a href="messages.html" class="nav-link"><span class="nav-icon">💬</span><span>Messages</span></a></li>
+                <li><a href="notifications.html" class="nav-link"><span class="nav-icon">🔔</span><span>Notifications</span></a></li>
+                <li><a href="analytics.html" class="nav-link"><span class="nav-icon">📊</span><span>Analytics</span></a></li>
+                <li><a href="stories.html" class="nav-link"><span class="nav-icon">📸</span><span>Stories</span></a></li>
+                <li><a href="settings.html" class="nav-link"><span class="nav-icon">⚙️</span><span>Settings</span></a></li>
+                <li><a href="#" class="nav-link" onclick="Auth.logout()"><span class="nav-icon">🚪</span><span>Logout</span></a></li>
+            </ul>
+        </aside>
+
+        <main class="center-content" id="profile-page">
+            <!-- Profile rendered by JS -->
+        </main>
+    </div>
+
+    <nav class="mobile-nav">
+        <a href="index.html" class="mobile-nav-item"><span class="nav-i">🏠</span><span>Feed</span></a>
+        <a href="discover.html" class="mobile-nav-item"><span class="nav-i">🔍</span><span>Discover</span></a>
+        <button class="mobile-nav-item fab-btn" onclick="Modals.openCreatePost()"><span class="nav-i">+</span></button>
+        <a href="notifications.html" class="mobile-nav-item"><span class="nav-i">🔔</span><span>Alerts</span></a>
+        <a href="profile.html" class="mobile-nav-item active"><span class="nav-i">👤</span><span>Profile</span></a>
+    </nav>
+
+    <script src="js/utils.js"></script>
+<script src="js/data.js"></script>
+<script src="js/api.js"></script>      <!-- 🆕 ADD THIS LINE -->
+    <script src="js/auth.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/modals.js"></script>
+    <script src="js/image-handler.js"></script>
+    <script src="js/voice-note.js"></script>
+    <script src="js/mood.js"></script>
+    <script src="js/hashtags.js"></script>
+    <script src="js/likes.js"></script>
+    <script src="js/comments.js"></script>
+    <script src="js/follow.js"></script>
+    <script src="js/posts.js"></script>
+    <script src="js/stories.js"></script>
+    <script src="js/notifications.js"></script>
+    <script src="js/messages.js"></script>
+    <script src="js/chat.js"></script>
+    <script src="js/search.js"></script>
+    <script src="js/profile.js"></script>
+    <script src="js/achievements.js"></script>
+    <script src="js/analytics.js"></script>
+    <script src="js/feed.js"></script>
+    <script src="js/router.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/pwa.js"></script> 
+
+    <script>
+        let currentProfileTab = 'posts';
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const cu = DataStore.currentUser;
+            if (!cu) return;
+            document.getElementById('hdr-avatar').textContent = cu.name.charAt(0).toUpperCase();
+            document.getElementById('hdr-name').textContent = cu.name;
+            renderProfilePage();
+        });
+
+        function renderProfilePage() {
+            const params = new URLSearchParams(window.location.search);
+            const username = params.get('user');
+            const user = username ? DataStore.getUserByUsername(username) : DataStore.currentUser;
+
+            if (!user) {
+                document.getElementById('profile-page').innerHTML = '<div style="padding:40px;text-align:center;"><h2>👻 User not found</h2></div>';
+                return;
+            }
+
+            const cu = DataStore.currentUser;
+            const isOwn = user.id === cu.id;
+            const isFollowing = cu.following.includes(user.id);
+            const initial = user.name.charAt(0).toUpperCase();
+            const colors = ['#e74c3c','#3498db','#2ecc71','#9b59b6','#f39c12'];
+            const bg = colors[user.name.charCodeAt(0) % colors.length];
+
+            document.getElementById('profile-page').innerHTML = `
+                <div class="profile-cover"></div>
+                <div class="profile-header">
+                    <div class="profile-avatar" style="background:${bg};">${initial}</div>
+                    <div class="profile-actions">
+                        ${isOwn ? `
+                            <button class="btn-edit" onclick="Profile.editProfile()">✏️ Edit Profile</button>
+                            <button class="btn-settings" onclick="window.location.href='settings.html'">⚙️ Settings</button>
+                        ` : `
+                            <button class="btn-edit" onclick="Follow.toggle('${user.id}'); renderProfilePage();">
+                                ${isFollowing ? '✓ Following' : '+ Follow'}
+                            </button>
+                            <button class="btn-settings" onclick="Profile.message('${user.id}')">💬 Message</button>
+                        `}
+                    </div>
+                    <div class="profile-info">
+                        <h1 class="profile-name">${user.name} ${user.isVerified?'<span style="color:#667eea;">✓</span>':''}</h1>
+                        <div class="profile-username">@${user.username}</div>
+                        ${user.bio ? `<div class="profile-bio">${user.bio}</div>` : ''}
+                        <div class="profile-meta">
+                            ${user.location ? `<span>📍 ${user.location}</span>` : ''}
+                            ${user.website ? `<span>🔗 ${user.website}</span>` : ''}
+                            <span>📅 Joined ${new Date(user.joinedDate).toLocaleDateString('en-US',{month:'long',year:'numeric'})}</span>
+                        </div>
+                        <div class="profile-stats">
+                            <div class="stat-box">
+                                <div class="stat-num">${DataStore.getPostsByUserId(user.id).length}</div>
+                                <div class="stat-label">Posts</div>
+                            </div>
+                            <div class="stat-box" onclick="Follow.showFollowers('${user.id}')">
+                                <div class="stat-num">${Utils.formatCount(user.followers.length)}</div>
+                                <div class="stat-label">Followers</div>
+                            </div>
+                            <div class="stat-box" onclick="Follow.showFollowing('${user.id}')">
+                                <div class="stat-num">${Utils.formatCount(user.following.length)}</div>
+                                <div class="stat-label">Following</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-num">Lvl ${user.level}</div>
+                                <div class="stat-label">${user.points} pts</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="profile-tabs">
+                    <div class="profile-tab ${currentProfileTab==='posts'?'active':''}" onclick="switchProfileTab('posts','${user.id}')">📝 Posts</div>
+                    <div class="profile-tab ${currentProfileTab==='media'?'active':''}" onclick="switchProfileTab('media','${user.id}')">🖼️ Media</div>
+                    <div class="profile-tab ${currentProfileTab==='likes'?'active':''}" onclick="switchProfileTab('likes','${user.id}')">💜 Likes</div>
+                </div>
+
+                <div class="profile-content" id="profile-content"></div>
+            `;
+            renderProfileContent(user.id);
+        }
+
+        function switchProfileTab(tab, userId) {
+            currentProfileTab = tab;
+            document.querySelectorAll('.profile-tab').forEach(t => t.classList.remove('active'));
+            event.target.classList.add('active');
+            renderProfileContent(userId);
+        }
+
+        function renderProfileContent(userId) {
+            let posts = [];
+            switch(currentProfileTab) {
+                case 'posts': posts = DataStore.getPostsByUserId(userId); break;
+                case 'media': posts = DataStore.getPostsByUserId(userId).filter(p=>p.image); break;
+                case 'likes': posts = DataStore.posts.filter(p=>p.likes.includes(userId)); break;
+            }
+
+            const container = document.getElementById('profile-content');
+            if (posts.length === 0) {
+                container.innerHTML = '<div style="text-align:center;padding:40px;color:#999;">📭 Nothing here yet</div>';
+                return;
+            }
+            container.innerHTML = posts.map(p => Posts.renderPost(p)).join('');
+        }
+    </script>
+
+</body>
+</html>

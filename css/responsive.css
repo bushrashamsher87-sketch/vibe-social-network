@@ -1,0 +1,263 @@
+/* ============================================
+   RESPONSIVE STYLES
+   ============================================ */
+
+/* ===== LARGE DESKTOP (1400px+) ===== */
+@media (min-width: 1400px) {
+    .main-content {
+        max-width: 720px;
+    }
+}
+
+/* ===== DESKTOP (1024px - 1399px) ===== */
+@media (max-width: 1399px) {
+    .right-sidebar {
+        width: 280px;
+    }
+    
+    :root {
+        --right-sidebar-width: 280px;
+    }
+}
+
+/* ===== TABLET LANDSCAPE (1024px) ===== */
+@media (max-width: 1200px) {
+    .right-sidebar {
+        display: none;
+    }
+    
+    .main-content {
+        padding-right: var(--space-lg);
+        margin-right: 0;
+        max-width: 680px;
+        margin-left: calc(var(--sidebar-width));
+        padding-left: var(--space-lg);
+    }
+}
+
+/* ===== TABLET (768px - 1023px) ===== */
+@media (max-width: 1024px) {
+    .sidebar {
+        transform: translateX(-100%);
+    }
+    
+    .sidebar.open {
+        transform: translateX(0);
+    }
+    
+    .sidebar-overlay.active {
+        display: block;
+    }
+    
+    .main-content {
+        margin-left: 0;
+        padding-left: var(--space-md);
+        padding-right: var(--space-md);
+        max-width: 100%;
+    }
+    
+    .hamburger {
+        display: flex;
+    }
+    
+    .nav-center {
+        margin: 0 var(--space-md);
+    }
+    
+    .bottom-nav {
+        display: flex;
+    }
+    
+    .main-content {
+        padding-bottom: calc(var(--bottom-nav-height) + var(--space-xl));
+    }
+}
+
+/* ===== MOBILE (max 768px) ===== */
+@media (max-width: 768px) {
+    :root {
+        --navbar-height: 56px;
+    }
+    
+    .top-navbar {
+        padding: 0 var(--space-md);
+    }
+    
+    .nav-center {
+        display: none;
+    }
+    
+    .nav-username {
+        display: none;
+    }
+    
+    .btn-join {
+        padding: 6px 14px;
+        font-size: var(--font-size-xs);
+    }
+    
+    .logo-text {
+        font-size: var(--font-size-xl);
+    }
+    
+    .stories-container {
+        gap: var(--space-sm);
+    }
+    
+    .avatar-story {
+        width: 52px;
+        height: 52px;
+        font-size: 1.1rem;
+    }
+    
+    .create-post-card {
+        padding: var(--space-md);
+    }
+    
+    .post-header {
+        padding: var(--space-md);
+        padding-bottom: 0;
+    }
+    
+    .post-body {
+        padding: var(--space-sm) var(--space-md);
+    }
+    
+    .post-actions-bar {
+        padding: var(--space-sm) var(--space-md) var(--space-md);
+    }
+    
+    .post-comments-section {
+        padding: 0 var(--space-md) var(--space-md);
+    }
+    
+    .notification-panel {
+        width: 100%;
+        right: -100%;
+    }
+    
+    .modal-content {
+        border-radius: var(--radius-lg);
+        margin: var(--space-sm);
+    }
+    
+    .share-options {
+        grid-template-columns: 1fr;
+    }
+    
+    .mood-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    .feed-filter-tabs {
+        margin: 0 calc(-1 * var(--space-md));
+        padding: var(--space-xs) var(--space-md);
+    }
+}
+
+/* ===== SMALL MOBILE (max 480px) ===== */
+@media (max-width: 480px) {
+    .top-navbar {
+        padding: 0 var(--space-sm);
+        gap: var(--space-xs);
+    }
+    
+    .nav-right {
+        gap: var(--space-xs);
+    }
+    
+    .nav-icon-btn {
+        width: 36px;
+        height: 36px;
+    }
+    
+    .logo-icon {
+        width: 34px;
+        height: 34px;
+        font-size: 1rem;
+    }
+    
+    .logo-text {
+        font-size: var(--font-size-lg);
+    }
+    
+    .btn-join {
+        display: none;
+    }
+    
+    .create-post-top {
+        gap: var(--space-sm);
+    }
+    
+    .avatar-md {
+        width: 36px;
+        height: 36px;
+    }
+    
+    .post-action .action-count {
+        font-size: var(--font-size-xs);
+    }
+    
+    .post-action {
+        padding: 6px 8px;
+        gap: 4px;
+    }
+    
+    .stories-container {
+        padding: var(--space-xs) 0;
+    }
+    
+    .story-username {
+        font-size: 0.65rem;
+        max-width: 56px;
+    }
+}
+
+/* ===== HOVER MEDIA QUERY (for touch devices) ===== */
+@media (hover: none) {
+    .post-card:hover {
+        box-shadow: var(--shadow-card);
+    }
+    
+    .btn-gradient:hover {
+        transform: none;
+    }
+    
+    .nav-icon-btn:hover {
+        transform: none;
+    }
+}
+
+/* ===== REDUCED MOTION ===== */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* ===== PRINT ===== */
+@media print {
+    .top-navbar,
+    .sidebar,
+    .right-sidebar,
+    .bottom-nav,
+    .create-post-card,
+    .feed-filter-tabs,
+    .post-actions-bar,
+    .post-comments-section {
+        display: none !important;
+    }
+    
+    .main-content {
+        margin: 0;
+        padding: 0;
+    }
+    
+    .post-card {
+        break-inside: avoid;
+        box-shadow: none;
+        border: 1px solid #ccc;
+    }
+}

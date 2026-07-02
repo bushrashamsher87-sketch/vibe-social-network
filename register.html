@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - Vibe</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/dark-mode.css">
+    <link rel="stylesheet" href="css/auth.css">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; min-height: 100vh; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; align-items: center; justify-content: center; padding: 20px; overflow-x: hidden; }
+        [data-theme="dark"] body { background: linear-gradient(135deg, #1a1c2e 0%, #2d1b4e 100%); }
+
+        .auth-container { background: white; border-radius: 24px; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,0.3); width: 100%; max-width: 1000px; display: grid; grid-template-columns: 1fr 1fr; min-height: 700px; }
+        [data-theme="dark"] .auth-container { background: #242526; }
+
+        .auth-left { background: linear-gradient(135deg, #f093fb, #f5576c); padding: 50px; color: white; display: flex; flex-direction: column; justify-content: center; position: relative; overflow: hidden; }
+        .auth-left::before { content: ''; position: absolute; top: -50px; right: -50px; width: 200px; height: 200px; background: rgba(255,255,255,0.1); border-radius: 50%; }
+        .auth-left::after { content: ''; position: absolute; bottom: -80px; left: -80px; width: 250px; height: 250px; background: rgba(255,255,255,0.05); border-radius: 50%; }
+
+        .brand-logo { display: flex; align-items: center; gap: 12px; margin-bottom: 40px; position: relative; z-index: 1; }
+        .brand-icon { width: 60px; height: 60px; background: white; border-radius: 16px; display: flex; align-items: center; justify-content: center; color: #f5576c; font-weight: 800; font-size: 30px; }
+        .brand-text { font-size: 36px; font-weight: 800; }
+
+        .auth-tagline { font-size: 28px; font-weight: 700; margin-bottom: 16px; position: relative; z-index: 1; }
+        .auth-desc { opacity: 0.95; line-height: 1.6; margin-bottom: 30px; position: relative; z-index: 1; }
+
+        .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; position: relative; z-index: 1; }
+        .stat-item { background: rgba(255,255,255,0.15); padding: 20px; border-radius: 16px; text-align: center; backdrop-filter: blur(10px); }
+        .stat-number { font-size: 28px; font-weight: 800; }
+        .stat-label { font-size: 12px; opacity: 0.9; margin-top: 4px; }
+
+        .auth-right { padding: 50px; display: flex; flex-direction: column; justify-content: center; position: relative; overflow-y: auto; max-height: 700px; }
+
+        .theme-btn { position: absolute; top: 20px; right: 20px; width: 40px; height: 40px; border-radius: 50%; border: none; background: #f0f2f5; cursor: pointer; font-size: 18px; z-index: 10; }
+        [data-theme="dark"] .theme-btn { background: #3a3b3c; color: #e4e6eb; }
+
+        .auth-title { font-size: 32px; font-weight: 800; margin-bottom: 8px; }
+        .auth-subtitle { color: #65676b; margin-bottom: 25px; }
+
+        .form-group { margin-bottom: 16px; }
+        .form-label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: #1c1e21; }
+        [data-theme="dark"] .form-label { color: #e4e6eb; }
+
+        .form-input { width: 100%; padding: 14px 16px; border: 2px solid #e4e6eb; border-radius: 12px; font-size: 15px; font-family: 'Inter', sans-serif; outline: none; transition: all 0.3s; background: white; }
+        .form-input:focus { border-color: #667eea; box-shadow: 0 0 0 4px rgba(102,126,234,0.1); }
+        [data-theme="dark"] .form-input { background: #3a3b3c; border-color: #3e4042; color: #e4e6eb; }
+
+        .password-wrap { position: relative; }
+        .toggle-pwd { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; font-size: 18px; }
+
+        .strength-bar { height: 4px; background: #e0e0e0; border-radius: 2px; margin-top: 6px; overflow: hidden; }
+        .strength-fill { height: 100%; transition: all 0.3s; border-radius: 2px; width: 0%; }
+        .strength-label { font-size: 11px; margin-top: 4px; color: #999; }
+
+        .checkbox-row { display: flex; align-items: flex-start; gap: 10px; margin: 16px 0; font-size: 13px; }
+        .checkbox-row input { margin-top: 2px; }
+        .checkbox-row a { color: #667eea; font-weight: 600; text-decoration: none; }
+
+        .btn-register { width: 100%; padding: 14px; background: linear-gradient(135deg, #f093fb, #f5576c); color: white; border: none; border-radius: 12px; font-size: 16px; font-weight: 700; cursor: pointer; margin-bottom: 20px; transition: all 0.3s; }
+        .btn-register:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(245,87,108,0.4); }
+
+        .divider { text-align: center; margin: 20px 0; position: relative; color: #999; font-size: 13px; }
+        .divider::before, .divider::after { content: ''; position: absolute; top: 50%; width: 40%; height: 1px; background: #e4e6eb; }
+        .divider::before { left: 0; }
+        .divider::after { right: 0; }
+
+        .social-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
+        .btn-social { padding: 12px; border: 2px solid #e4e6eb; border-radius: 12px; background: white; cursor: pointer; font-size: 14px; font-weight: 500; transition: all 0.2s; }
+        .btn-social:hover { border-color: #667eea; }
+        [data-theme="dark"] .btn-social { background: #3a3b3c; color: #e4e6eb; border-color: #3e4042; }
+
+        .auth-footer { text-align: center; color: #65676b; font-size: 14px; }
+        .auth-footer a { color: #667eea; font-weight: 700; text-decoration: none; }
+
+        @media (max-width: 768px) {
+            .auth-container { grid-template-columns: 1fr; }
+            .auth-left { display: none; }
+            .auth-right { padding: 30px 25px; max-height: none; }
+            .auth-title { font-size: 26px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="auth-container">
+
+        <div class="auth-left">
+            <div class="brand-logo">
+                <div class="brand-icon">V</div>
+                <div class="brand-text">Vibe</div>
+            </div>
+            <h2 class="auth-tagline">Join the Vibe! 🎉</h2>
+            <p class="auth-desc">Create your account and start sharing amazing moments with the world.</p>
+
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">10K+</div>
+                    <div class="stat-label">Users</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">50K+</div>
+                    <div class="stat-label">Posts</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">1M+</div>
+                    <div class="stat-label">Likes</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="auth-right">
+            <button class="theme-btn" id="theme-toggle">🌙</button>
+
+            <h2 class="auth-title">Create Account</h2>
+            <p class="auth-subtitle">Get started in seconds ⚡</p>
+
+            <form id="register-form">
+
+                <div class="form-group">
+                    <label class="form-label">👤 Full Name</label>
+                    <input type="text" name="name" id="reg-name" class="form-input" placeholder="John Doe" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">@ Username</label>
+                    <input type="text" name="username" id="reg-username" class="form-input" placeholder="johndoe" 
+                           pattern="[a-zA-Z0-9_]{3,20}" required>
+                    <div id="username-check" style="font-size:11px;margin-top:4px;"></div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">📧 Email</label>
+                    <input type="email" name="email" id="reg-email" class="form-input" placeholder="you@example.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">🔒 Password</label>
+                    <div class="password-wrap">
+                        <input type="password" name="password" id="reg-password" class="form-input" placeholder="6+ characters" required minlength="6">
+                        <button type="button" class="toggle-pwd" onclick="togglePwd('reg-password')">👁️</button>
+                    </div>
+                    <div class="strength-bar"><div class="strength-fill" id="strength-fill"></div></div>
+                    <div class="strength-label" id="strength-label">Enter password</div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">🔐 Confirm Password</label>
+                    <div class="password-wrap">
+                        <input type="password" name="confirmPassword" id="reg-confirm" class="form-input" placeholder="Re-enter password" required>
+                        <button type="button" class="toggle-pwd" onclick="togglePwd('reg-confirm')">👁️</button>
+                    </div>
+                </div>
+
+                <div class="checkbox-row">
+                    <input type="checkbox" required id="terms-check">
+                    <label for="terms-check">
+                        I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>
+                    </label>
+                </div>
+
+                <button type="submit" class="btn-register">Create Account 🚀</button>
+
+            </form>
+
+            <div class="divider">OR</div>
+
+            <div class="social-buttons">
+                <button class="btn-social" onclick="Utils.showToast('Google signup coming soon!','info')">🇬 Google</button>
+                <button class="btn-social" onclick="Utils.showToast('Facebook signup coming soon!','info')">📘 Facebook</button>
+            </div>
+
+            <div class="auth-footer">
+                Already have an account? <a href="login.html">Login</a>
+            </div>
+        </div>
+
+    </div>
+
+  <script src="js/utils.js"></script>
+<script src="js/data.js"></script>
+<script src="js/api.js"></script>      <!-- 🆕 ADD THIS LINE -->
+    <script src="js/auth.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/modals.js"></script>
+    <script src="js/router.js"></script>
+    <script src="js/pwa.js"></script> 
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            if (DataStore.currentUser) {
+                window.location.href = 'index.html';
+                return;
+            }
+
+            // Register form submit
+            document.getElementById('register-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+
+                const formData = {
+                    name: document.getElementById('reg-name').value,
+                    username: document.getElementById('reg-username').value,
+                    email: document.getElementById('reg-email').value,
+                    password: document.getElementById('reg-password').value,
+                    confirmPassword: document.getElementById('reg-confirm').value
+                };
+
+                Auth.register(formData);
+            });
+
+            // Password strength checker
+            document.getElementById('reg-password').addEventListener('input', function(e) {
+                const strength = Auth.calculatePasswordStrength(e.target.value);
+                const fill = document.getElementById('strength-fill');
+                const label = document.getElementById('strength-label');
+
+                if (strength.level === 'weak') {
+                    fill.style.width = '33%';
+                    fill.style.background = '#e74c3c';
+                } else if (strength.level === 'medium') {
+                    fill.style.width = '66%';
+                    fill.style.background = '#f39c12';
+                } else {
+                    fill.style.width = '100%';
+                    fill.style.background = '#27ae60';
+                }
+                label.textContent = strength.label;
+            });
+
+            // Username availability check
+            let usernameTimer;
+            document.getElementById('reg-username').addEventListener('input', function(e) {
+                clearTimeout(usernameTimer);
+                usernameTimer = setTimeout(() => {
+                    const username = e.target.value.toLowerCase().trim();
+                    const check = document.getElementById('username-check');
+
+                    if (username.length < 3) {
+                        check.textContent = '';
+                        return;
+                    }
+
+                    if (DataStore.getUserByUsername(username)) {
+                        check.textContent = '❌ Username taken';
+                        check.style.color = '#e74c3c';
+                    } else if (/^[a-zA-Z0-9_]{3,20}$/.test(username)) {
+                        check.textContent = '✅ Username available';
+                        check.style.color = '#27ae60';
+                    } else {
+                        check.textContent = '⚠️ Invalid format (3-20 chars, letters/numbers/_)';
+                        check.style.color = '#f39c12';
+                    }
+                }, 500);
+            });
+        });
+
+        function togglePwd(inputId) {
+            const input = document.getElementById(inputId);
+            input.type = input.type === 'password' ? 'text' : 'password';
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Vibe</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/dark-mode.css">
+    <link rel="stylesheet" href="css/auth.css">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; min-height: 100vh; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; align-items: center; justify-content: center; padding: 20px; overflow-x: hidden; }
+        [data-theme="dark"] body { background: linear-gradient(135deg, #1a1c2e 0%, #2d1b4e 100%); }
+
+        .auth-container { background: white; border-radius: 24px; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,0.3); width: 100%; max-width: 1000px; display: grid; grid-template-columns: 1fr 1fr; min-height: 600px; }
+        [data-theme="dark"] .auth-container { background: #242526; }
+
+        /* Left Side - Branding */
+        .auth-left { background: linear-gradient(135deg, #667eea, #764ba2); padding: 50px; color: white; display: flex; flex-direction: column; justify-content: center; position: relative; overflow: hidden; }
+        .auth-left::before { content: ''; position: absolute; top: -50px; right: -50px; width: 200px; height: 200px; background: rgba(255,255,255,0.1); border-radius: 50%; }
+        .auth-left::after { content: ''; position: absolute; bottom: -80px; left: -80px; width: 250px; height: 250px; background: rgba(255,255,255,0.05); border-radius: 50%; }
+
+        .brand-logo { display: flex; align-items: center; gap: 12px; margin-bottom: 40px; position: relative; z-index: 1; }
+        .brand-icon { width: 60px; height: 60px; background: white; border-radius: 16px; display: flex; align-items: center; justify-content: center; color: #667eea; font-weight: 800; font-size: 30px; }
+        .brand-text { font-size: 36px; font-weight: 800; }
+
+        .auth-tagline { font-size: 28px; font-weight: 700; margin-bottom: 16px; position: relative; z-index: 1; }
+        .auth-desc { opacity: 0.9; line-height: 1.6; margin-bottom: 30px; position: relative; z-index: 1; }
+
+        .features-list { list-style: none; position: relative; z-index: 1; }
+        .features-list li { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; font-size: 15px; }
+        .features-list li .icon { font-size: 22px; }
+
+        /* Right Side - Form */
+        .auth-right { padding: 50px; display: flex; flex-direction: column; justify-content: center; position: relative; }
+
+        .theme-btn { position: absolute; top: 20px; right: 20px; width: 40px; height: 40px; border-radius: 50%; border: none; background: #f0f2f5; cursor: pointer; font-size: 18px; }
+        [data-theme="dark"] .theme-btn { background: #3a3b3c; color: #e4e6eb; }
+
+        .auth-title { font-size: 32px; font-weight: 800; margin-bottom: 8px; }
+        .auth-subtitle { color: #65676b; margin-bottom: 30px; }
+
+        .form-group { margin-bottom: 18px; }
+        .form-label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: #1c1e21; }
+        [data-theme="dark"] .form-label { color: #e4e6eb; }
+
+        .form-input { width: 100%; padding: 14px 16px; border: 2px solid #e4e6eb; border-radius: 12px; font-size: 15px; font-family: 'Inter', sans-serif; outline: none; transition: all 0.3s; background: white; }
+        .form-input:focus { border-color: #667eea; box-shadow: 0 0 0 4px rgba(102,126,234,0.1); }
+        [data-theme="dark"] .form-input { background: #3a3b3c; border-color: #3e4042; color: #e4e6eb; }
+
+        .password-wrap { position: relative; }
+        .toggle-pwd { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; font-size: 18px; }
+
+        .form-row { display: flex; justify-content: space-between; align-items: center; margin: 20px 0; }
+        .remember-me { display: flex; align-items: center; gap: 8px; font-size: 14px; cursor: pointer; }
+        .forgot-link { color: #667eea; font-size: 14px; text-decoration: none; font-weight: 600; cursor: pointer; }
+
+        .btn-login { width: 100%; padding: 14px; background: linear-gradient(135deg, #667eea, #764ba2); color: white; border: none; border-radius: 12px; font-size: 16px; font-weight: 700; cursor: pointer; margin-bottom: 12px; transition: all 0.3s; }
+        .btn-login:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(102,126,234,0.4); }
+
+        .btn-demo { width: 100%; padding: 12px; background: transparent; color: #667eea; border: 2px solid #667eea; border-radius: 12px; font-size: 14px; font-weight: 600; cursor: pointer; margin-bottom: 20px; }
+        .btn-demo:hover { background: rgba(102,126,234,0.1); }
+
+        .divider { text-align: center; margin: 20px 0; position: relative; color: #999; font-size: 13px; }
+        .divider::before, .divider::after { content: ''; position: absolute; top: 50%; width: 40%; height: 1px; background: #e4e6eb; }
+        .divider::before { left: 0; }
+        .divider::after { right: 0; }
+
+        .social-buttons { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 20px; }
+        .btn-social { padding: 12px; border: 2px solid #e4e6eb; border-radius: 12px; background: white; cursor: pointer; font-size: 14px; font-weight: 500; transition: all 0.2s; }
+        .btn-social:hover { border-color: #667eea; transform: translateY(-2px); }
+        [data-theme="dark"] .btn-social { background: #3a3b3c; color: #e4e6eb; border-color: #3e4042; }
+
+        .auth-footer { text-align: center; color: #65676b; font-size: 14px; }
+        .auth-footer a { color: #667eea; font-weight: 700; text-decoration: none; }
+
+        @media (max-width: 768px) {
+            .auth-container { grid-template-columns: 1fr; }
+            .auth-left { display: none; }
+            .auth-right { padding: 30px 25px; }
+            .auth-title { font-size: 26px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="auth-container">
+
+        <!-- Left Side - Branding -->
+        <div class="auth-left">
+            <div class="brand-logo">
+                <div class="brand-icon">V</div>
+                <div class="brand-text">Vibe</div>
+            </div>
+            <h2 class="auth-tagline">Welcome Back! ✨</h2>
+            <p class="auth-desc">Connect with friends, share moments, and discover amazing content from around the world.</p>
+
+            <ul class="features-list">
+                <li><span class="icon">🎨</span> Beautiful & Modern Design</li>
+                <li><span class="icon">🔒</span> Secure & Private</li>
+                <li><span class="icon">⚡</span> Lightning Fast</li>
+                <li><span class="icon">🌍</span> Connect Globally</li>
+                <li><span class="icon">🎯</span> Smart Feed Algorithm</li>
+            </ul>
+        </div>
+
+        <!-- Right Side - Form -->
+        <div class="auth-right">
+            <button class="theme-btn" id="theme-toggle">🌙</button>
+
+            <h2 class="auth-title">Login to Vibe</h2>
+            <p class="auth-subtitle">Enter your credentials to continue</p>
+
+            <form id="login-form">
+
+                <div class="form-group">
+                    <label class="form-label">📧 Email</label>
+                    <input type="email" name="email" id="login-email" class="form-input" placeholder="you@example.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">🔒 Password</label>
+                    <div class="password-wrap">
+                        <input type="password" name="password" id="login-password" class="form-input" placeholder="Enter your password" required>
+                        <button type="button" class="toggle-pwd" onclick="togglePwd()">👁️</button>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <label class="remember-me">
+                        <input type="checkbox" name="remember">
+                        <span>Remember me</span>
+                    </label>
+                    <a class="forgot-link" onclick="forgotPwd()">Forgot password?</a>
+                </div>
+
+                <button type="submit" class="btn-login">Login ✨</button>
+
+                <button type="button" class="btn-demo" onclick="demoLogin()">
+                    🎮 Try Demo Account
+                </button>
+
+            </form>
+
+            <div class="divider">OR</div>
+
+            <div class="social-buttons">
+                <button class="btn-social" onclick="Utils.showToast('Google login coming soon!','info')">🇬 Google</button>
+                <button class="btn-social" onclick="Utils.showToast('Facebook login coming soon!','info')">📘 Facebook</button>
+                <button class="btn-social" onclick="Utils.showToast('GitHub login coming soon!','info')">💻 GitHub</button>
+            </div>
+
+            <div class="auth-footer">
+                Don't have an account? <a href="register.html">Sign up</a>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="js/utils.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/modals.js"></script>
+    <script src="js/router.js"></script>
+    <script src="js/pwa.js"></script>
+
+    <script>
+        document.getElementById('login-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+
+            const result = await API.login(email, password);
+
+            if (result.user) {
+                alert('Login successful! ✨');
+                window.location.href = 'index.html';
+            } else {
+                alert(result.error || 'Login failed');
+            }
+        });
+
+        function togglePwd() {
+            const input = document.getElementById('login-password');
+            input.type = input.type === 'password' ? 'text' : 'password';
+        }
+
+        async function demoLogin() {
+            const result = await API.login('alexa@vibe.com', '123456');
+            if (result.user) {
+                window.location.href = 'index.html';
+            }
+        }
+
+        function forgotPwd() {
+            const email = prompt('Enter your email:');
+            if (email) Auth.forgotPassword(email);
+        }
+    </script>
+
+</body>
+</html>
